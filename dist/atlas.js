@@ -5,12 +5,11 @@ function paintAtlas(time){
  handle=0;const size=surface.clientWidth,scale=Math.min(devicePixelRatio,1.5);
  if(surface.width!==Math.round(size*scale))surface.width=surface.height=Math.round(size*scale);
  brush.setTransform(scale,0,0,scale,0,0);brush.clearRect(0,0,size,size);
- if(previous&&!quietAtlas.matches)angle+=Math.min(time-previous,80)*.000045;previous=time;
+ if(previous)angle+=Math.min(time-previous,80)*.000045;previous=time;
  const c=size/2,r=c*.94;brush.fillStyle='#c3d7d4';brush.beginPath();brush.arc(c,c,r,0,Math.PI*2);brush.fill();brush.fillStyle='#466975';
  for(const ring of land){brush.beginPath();let seen=false;for(const [lng,lat] of ring){const a=lng*Math.PI/180+angle,b=lat*Math.PI/180;let x=Math.cos(b)*Math.sin(a),y=-Math.sin(b);if(Math.cos(b)*Math.cos(a)<0){const n=Math.hypot(x,y)||1;x/=n;y/=n}else seen=true;brush.lineTo(c+r*x,c+r*y)}if(seen){brush.closePath();brush.fill()}}
- if(shown&&!document.hidden&&!quietAtlas.matches)handle=requestAnimationFrame(paintAtlas);
+ if(shown&&!document.hidden)handle=requestAnimationFrame(paintAtlas);
 }
-const quietAtlas=matchMedia('(prefers-reduced-motion: reduce)');
 function scheduleAtlas(){cancelAnimationFrame(handle);previous=0;if(shown&&!document.hidden)handle=requestAnimationFrame(paintAtlas)}
 new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;scheduleAtlas()}).observe(atlas);
-quietAtlas.addEventListener('change',scheduleAtlas);addEventListener('resize',scheduleAtlas);document.addEventListener('visibilitychange',scheduleAtlas);
+addEventListener('resize',scheduleAtlas);document.addEventListener('visibilitychange',scheduleAtlas);
