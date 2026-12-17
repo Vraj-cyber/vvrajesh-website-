@@ -1,1 +1,211 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The people who taught me how to learn. · V.Vrajesh</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="hub.css"><script defer src="hub.js"></script><script defer src="activities.js"></script></head><body class="chapter education-world"><header class="site-header"><a class="brand" href="./">V.V.</a><button class="menu-key" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./#world-directory">Worlds</a><a href="./#collection">Collection</a><a href="education.html">Education</a><a href="travel.html">Travel</a><a href="./#contact">Contact</a></nav></header><main><header class="book-title"><h1>The people who taught me how to learn.</h1><p>For the teachers who made these years feel personal.</p><hr><a href="#chapter-one">Begin reading ↓</a></header><section id="chapter-one" class="timeline"><small>Chapter I</small><h2>Sreenidhi International School · IB</h2><div class="places"><article><h3>Mr Ramakrishna Sir</h3><small>HEAD OF THE SCIENCE DEPARTMENT</small><p>He is an important part of my learning journey at Sreenidhi.</p></article><article><h3>Mrs Sahera Banu Ma’am</h3><small>SERVICE COORDINATOR</small><p>She has been with me since 2020, when I was in Grade 6 — a connection that goes back to the earlier years of my schooling.</p></article></div></section><section class="timeline"><small>Chapter II</small><h2>CHIREC International School · CBSE Class XII, 2026</h2><div class="places"><article><a href="assets/nirmala-reddy-vrajesh.jpg"><img src="assets/nirmala-reddy-vrajesh.jpg" alt="Vrajesh with Mrs Nirmala Reddy Ma’am"></a><h3>Mrs Nirmala Reddy Ma’am</h3><small>MY PHYSICS TEACHER</small><p>She helped me gain confidence in CBSE Physics, and her guidance made a significant difference to my board examination grades.</p></article><article><a href="assets/bindu-kiran-vrajesh.jpg"><img src="assets/bindu-kiran-vrajesh.jpg" alt="Vrajesh with Mr Bindu Kiran Sir"></a><h3>Mr Bindu Kiran Sir</h3><small>MY MATHEMATICS TEACHER</small><p>He is the person who helped me develop an interest in the subject — an important part of my time at CHIREC.</p></article><article><a href="assets/prathibha-vrajesh.jpg"><img src="assets/prathibha-vrajesh.jpg" alt="Vrajesh with Mrs Prathibha Ma’am"></a><h3>Mrs Prathibha Ma’am</h3><small>MY HOMEROOM TEACHER</small><p>My homeroom teacher is also my neighbour, a familiar face both in class and beyond it.</p></article></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Education — V.Vrajesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== EDUCATION ORBIT PAGE (approved draft) ===== */
+html,body{margin:0;height:100%;background:#050505;overflow:hidden}
+a{color:inherit;text-decoration:none}
+.edu-stage{position:fixed;inset:0;color:#E8E2D8;font-family:Inter,sans-serif}
+.edu-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.edu-top{position:absolute;left:6vw;right:6vw;top:40px;z-index:6;display:flex;align-items:center;gap:24px;font-size:13px;letter-spacing:.18em}
+.edu-top .rule{flex:1;height:1px;background:rgba(201,169,110,.35)}
+.edu-top .tag{color:#C9A96E}
+.edu-eye{position:absolute;z-index:3;cursor:crosshair}
+.edu-plate-wrap{position:absolute;left:0;top:0;will-change:transform}
+.edu-plate{display:block;white-space:nowrap;transition:transform .25s ease,filter .25s ease;cursor:pointer}
+.edu-plate:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.edu-plate[aria-disabled="true"]{cursor:default}
+.edu-soon{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:8px;font:11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#C9A96E;opacity:0;transition:opacity .2s;white-space:nowrap;pointer-events:none}
+.edu-plate-wrap:hover .edu-soon{opacity:1}
+.edu-hint{position:absolute;left:0;right:0;bottom:28px;z-index:6;text-align:center;font:12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#8C8579;padding:0 16px}
+@media (max-width:760px){.edu-top{top:20px;font-size:11px;gap:12px}.edu-hint{font-size:10px}}
+</style>
+<link rel="icon" href="favicon.svg"><style>@view-transition{navigation:auto}#sound-toggle{position:fixed;right:14px;bottom:16px;z-index:40;border-radius:50%;width:40px;height:40px;background:#142c36;color:white;border:1px solid #93a4a5}</style>
+</head>
+<body>
+<main class="edu-stage" id="eduStage">
+  <canvas class="edu-bg" id="eduBg" aria-hidden="true"></canvas>
+  <nav class="edu-top">
+    <a href="index.html#education">← III / THE FOUNDATIONS</a>
+    <div class="rule"></div>
+    <span class="tag">EDUCATION</span>
+  </nav>
+  <canvas class="edu-eye" id="eduEye" width="680" height="380" role="img" aria-label="An eye drawn in text characters that follows the cursor"></canvas>
+  <div id="eduPlates"></div>
+  <div class="edu-hint">MOVE · IT FOLLOWS &nbsp;&nbsp; HOVER · IT SQUINTS &nbsp;&nbsp; CLICK · IT BLINKS &nbsp;&nbsp; CLICK FAST · IT GLITCHES</div>
+</main>
+<script>
+/* Fields. Change the second value to a page URL to make a box clickable; '#' shows "Coming soon". */
+const base = 'padding:15px 26px;font-size:17px;border-radius:3px;';
+const defs = [
+      ['Education – Schooling', 'schooling.html', base + "background:#E9DDC2;background-image:radial-gradient(circle at 20% 30%,rgba(120,90,50,.18),transparent 55%),radial-gradient(circle at 85% 80%,rgba(120,90,50,.22),transparent 50%);color:#3A2A1C;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;box-shadow:inset 0 0 18px rgba(110,80,40,.45),0 10px 24px rgba(0,0,0,.7)"],
+      ['Education – College', '#', base + "background:linear-gradient(160deg,#F3D58A 0%,#B8892F 38%,#E9C977 55%,#8C6420 100%);color:#4A3310;font-family:'Cormorant Garamond',serif;font-weight:600;font-variant:small-caps;letter-spacing:.1em;font-size:22px;text-shadow:0 1px 0 rgba(255,240,200,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(0,0,0,.7)"],
+      ['Biology', '#', base + 'background:rgba(120,170,130,.16);color:#CFEBD3;border:1px solid rgba(190,230,195,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -12px 20px rgba(40,90,50,.35),0 10px 24px rgba(0,0,0,.7);backdrop-filter:blur(3px)'],
+      ['Physics', '#', base + "background:#071612;color:#7DF5C8;font-family:'JetBrains Mono',monospace;font-size:15px;text-shadow:0 0 8px rgba(125,245,200,.8);border:2px solid #2A3A35;border-radius:10px;box-shadow:inset 0 0 22px rgba(60,200,150,.25),0 10px 24px rgba(0,0,0,.7)"],
+      ['Mathematics', '#', base + "background:#1F2A25;color:#EDEDE4;font-family:Caveat,cursive;font-size:26px;padding:10px 28px;border:6px solid #5A3E28;box-shadow:inset 0 0 26px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.7)"],
+      ['Chemistry', '#', base + "background:#F4F1EA;color:#2A2522;font-family:'JetBrains Mono',monospace;font-size:15px;border-left:14px solid #D9622B;box-shadow:0 10px 24px rgba(0,0,0,.7)"],
+      ['Technology', '#', base + "background:#0E3B24;background-image:linear-gradient(90deg,rgba(212,175,55,.35) 1px,transparent 1px),linear-gradient(rgba(212,175,55,.25) 1px,transparent 1px);background-size:18px 18px;color:#E8F5EC;font-family:'JetBrains Mono',monospace;font-size:15px;border:1px solid #C9A44A;box-shadow:0 10px 24px rgba(0,0,0,.7)"],
+      ['Economics', '#', base + "background:#DDE6D3;background-image:repeating-linear-gradient(45deg,rgba(60,100,70,.12) 0 2px,transparent 2px 7px);color:#23402C;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;border:2px solid #4E7259;outline:1px solid #4E7259;outline-offset:-6px;box-shadow:0 10px 24px rgba(0,0,0,.7)"],
+      ['Humanities', '#', base + "background:#4A2618;background-image:radial-gradient(circle at 30% 20%,rgba(255,200,150,.12),transparent 60%);color:#E6C77E;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;border:1px solid #B48A3C;outline:1px solid #B48A3C;outline-offset:-5px;box-shadow:inset 0 0 16px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.7)"]
+    ];
+
+class EyeStage {
+  constructor() {
+    this.items = [];
+    this.mx = 720; this.my = 470; this.lastMove = -1e9; this.overEye = false;
+    this.gx = 0; this.gy = 0; this.pupil = 30; this.open = 1; this.blinkT = -1; this.nextBlink = 4000;
+    this.clicks = []; this.glitchUntil = 0; this.base = 0; this.held = false; this.wander = [0, 0]; this.wanderT = 0;
+    this.stage = document.getElementById('eduStage');
+    this.bg = document.getElementById('eduBg');
+    this.eye = document.getElementById('eduEye');
+    this.buildPlates();
+    this.layout();
+    addEventListener('resize', () => this.layout());
+    this.stage.addEventListener('mousemove', (e) => this.track(e.clientX, e.clientY));
+    this.stage.addEventListener('touchmove', (e) => { const t = e.touches[0]; this.track(t.clientX, t.clientY); }, { passive: true });
+    this.stage.addEventListener('click', () => this.poke());
+    if (document.fonts) document.fonts.ready.then(() => this.drawBg()); else this.drawBg();
+    let last = performance.now();
+    const loop = (now) => { const dt = Math.min(now - last, 50); last = now; this.tick(now, dt); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  buildPlates() {
+    const host = document.getElementById('eduPlates');
+    defs.forEach((d, i) => {
+      const wrap = document.createElement('div'); wrap.className = 'edu-plate-wrap';
+      const a = document.createElement('a'); a.className = 'edu-plate'; a.textContent = d[0]; a.style.cssText = d[2];
+      if (d[1] && d[1] !== '#') a.href = d[1];
+      else { a.setAttribute('aria-disabled', 'true'); a.addEventListener('click', (e) => e.preventDefault()); const s = document.createElement('span'); s.className = 'edu-soon'; s.textContent = 'COMING SOON'; wrap.appendChild(s); }
+      a.addEventListener('mouseenter', () => { this.held = true; });
+      a.addEventListener('mouseleave', () => { this.held = false; });
+      wrap.prepend(a); host.appendChild(wrap); this.items[i] = wrap;
+    });
+  }
+  layout() {
+    const W = innerWidth, H = innerHeight, mobile = W < 760;
+    this.W = W; this.H = H; this.cx = W / 2; this.cy = H * 0.52;
+    const ew = Math.min(680, W * (mobile ? 0.86 : 0.47)), eh = ew * 380 / 680;
+    Object.assign(this.eye.style, { width: ew + 'px', height: eh + 'px', left: (this.cx - ew / 2) + 'px', top: (this.cy - eh / 2) + 'px' });
+    this.rx = mobile ? Math.max(60, W / 2 - 115) : Math.min(590, W / 2 - 130);
+    this.ry = mobile ? Math.min(H / 2 - 120, 300) : Math.min(330, H / 2 - 120);
+    this.plateScale = mobile ? 0.6 : Math.min(1, W / 1440 + 0.15);
+  }
+  track(x, y) {
+    this.mx = 720 + (x - this.cx) * 720 / (this.W / 2);
+    this.my = 470 + (y - this.cy) * 470 / (this.H / 2);
+    const r = this.eye.getBoundingClientRect();
+    const ex = (x - (r.left + r.width / 2)) / (r.width * 0.44), ey = (y - (r.top + r.height / 2)) / (r.height * 0.4);
+    this.overEye = ex * ex + ey * ey < 1;
+    this.lastMove = performance.now();
+  }
+  poke() {
+    const now = performance.now(); this.blinkT = now;
+    this.clicks = this.clicks.filter((t) => now - t < 700).concat(now);
+    if (this.clicks.length >= 3) { this.glitchUntil = now + 700; this.clicks = []; }
+  }
+  drawBg() {
+    const c = this.bg; if (!c) return; const g = c.getContext('2d');
+    c.width = 1440; c.height = 900;
+    g.fillStyle = '#050505'; g.fillRect(0, 0, 1440, 900);
+    g.font = '11px "JetBrains Mono", monospace';
+    const ch = '.:-=+*·';
+    for (let y = 12; y < 900; y += 13) for (let x = 0; x < 1440; x += 8) {
+      const dx = (x - 720) / 720, dy = (y - 470) / 470, d = Math.hypot(dx, dy);
+      const vein = Math.abs(Math.sin(x * 0.013 + Math.sin(y * 0.02) * 3) * Math.cos(y * 0.011 + x * 0.004));
+      const r = Math.random();
+      if (r > 0.55 - vein * 0.25) continue;
+      const a = (0.05 + vein * 0.16) * (1.1 - Math.min(d, 1) * 0.6);
+      g.fillStyle = vein > 0.8 ? 'rgba(150,40,40,' + (a * 1.6) + ')' : 'rgba(170,150,130,' + a + ')';
+      g.fillText(ch[(r * ch.length * 1.8 | 0) % ch.length], x, y);
+    }
+  }  tick(now, dt) {
+    if (!this.held) this.base += dt * 0.00009;
+    const n = this.items.length;
+    for (let i = 0; i < n; i++) {
+      const el = this.items[i]; if (!el) continue;
+      const t = this.base + i * Math.PI * 2 / n;
+      const x = this.cx + Math.cos(t) * this.rx, y = this.cy + Math.sin(t) * this.ry;
+      const depth = (Math.sin(t) + 1) / 2;
+      el.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) scale(' + ((0.78 + depth * 0.3) * this.plateScale) + ')';
+      el.style.opacity = 0.5 + depth * 0.5;
+      el.style.zIndex = depth > 0.5 ? 5 : 1;
+    }
+    const idle = now - this.lastMove > 2500;
+    if (idle && now > this.wanderT) { this.wander = [(Math.random() * 2 - 1) * 0.9, (Math.random() * 2 - 1) * 0.6]; this.wanderT = now + 1200 + Math.random() * 1500; }
+    const dx = this.mx - 720, dy = this.my - 470;
+    const tx = idle ? this.wander[0] : Math.max(-1, Math.min(1, dx / 600));
+    const ty = idle ? this.wander[1] : Math.max(-1, Math.min(1, dy / 380));
+    const k = 1 - Math.pow(0.0015, dt / 1000);
+    this.gx += (tx - this.gx) * k * 1.4; this.gy += (ty - this.gy) * k * 1.4;
+    const dist = Math.min(Math.hypot(dx / 720, dy / 470), 1);
+    const tp = idle ? 30 : 12 + (1 - dist) * (1 - dist) * 44;
+    this.pupil += (tp - this.pupil) * k;
+    const over = !idle && this.overEye;
+    if (now > this.nextBlink && this.blinkT < 0) { this.blinkT = now; this.nextBlink = now + 3500 + Math.random() * 4000; }
+    let lid = over ? 0.5 : 1;
+    if (this.blinkT > 0) { const b = (now - this.blinkT) / 220; if (b >= 1) this.blinkT = -1; else lid *= Math.abs(Math.cos(b * Math.PI)); }
+    this.open += (lid - this.open) * Math.min(1, k * 4);
+    if (this.blinkT > 0) this.open = Math.min(this.open, lid + 0.02);
+    this.drawEye(now);
+  }  drawEye(now) {
+    const c = this.eye; if (!c) return; const g = c.getContext('2d');
+    const W = 680, H = 380, cx = 340, cy = 190, A = 300, B = 150, R = 104;
+    g.clearRect(0, 0, W, H);
+    g.font = 'bold 10px "JetBrains Mono", monospace';
+    const ramp = ' .,:;-=+*#%@';
+    const ix = cx + this.gx * 140, iy = cy + this.gy * 42, P = this.pupil;
+    const glitch = now < this.glitchUntil;
+    for (let y = 4; y < H; y += 9) {
+      const shift = glitch && Math.random() < 0.25 ? (Math.random() * 60 - 30) : 0;
+      for (let x = 2; x < W; x += 6) {
+        const u = (x - cx) / A; if (Math.abs(u) >= 1) continue;
+        const env = Math.pow(1 - u * u, 0.85);
+        const top = cy - B * this.open * env, bot = cy + B * 0.9 * this.open * env;
+        if (y < top || y > bot) continue;
+        const edge = Math.min(y - top, bot - y) / (B * 0.5 + 1);
+        const shade = Math.min(1, 0.25 + edge * 1.6);
+        const ddx = x - ix, ddy = y - iy, r = Math.hypot(ddx, ddy);
+        let br, col;
+        if (r < P) { br = 0.02; col = [10, 6, 6]; }
+        else if (r < R) {
+          const q = r / R, ang = Math.atan2(ddy, ddx);
+          const stri = 0.5 + 0.5 * Math.sin(ang * 41 + q * 9) * Math.cos(ang * 13);
+          br = (0.55 + stri * 0.45) * (q > 0.86 ? 0.45 : 1) * (q < (P / R) + 0.12 ? 1.25 : 1);
+          col = q > 0.86 ? [90, 50, 20] : [200 + stri * 40, 120 + stri * 50, 40 + stri * 20];
+          const gl = Math.hypot(x - (ix - R * 0.35), y - (iy - R * 0.38));
+          if (gl < 13) { br = 1; col = [255, 250, 240]; }
+        } else {
+          const vein = Math.abs(Math.sin(x * 0.07 + Math.sin(y * 0.09) * 2.4) * Math.sin(y * 0.05 - x * 0.02));
+          const veiny = vein > 0.93 && Math.abs(u) > 0.35;
+          br = 0.78 * shade;
+          col = veiny ? [190, 40, 40] : [222, 212, 198];
+          if (r < R + 10) br *= 0.6;
+        }
+        br *= shade;
+        let chIdx = Math.max(0, Math.min(ramp.length - 1, Math.round(br * (ramp.length - 1))));
+        let chr = ramp[chIdx];
+        if (glitch && Math.random() < 0.12) { chr = '!?#$/\\|01'[Math.random() * 9 | 0]; col = [230, 40, 40]; }
+        if (chr === ' ') continue;
+        g.fillStyle = 'rgb(' + (col[0] * Math.max(br, 0.35) | 0) + ',' + (col[1] * Math.max(br, 0.35) | 0) + ',' + (col[2] * Math.max(br, 0.35) | 0) + ')';
+        g.fillText(chr, x + shift, y);
+      }
+    }
+  }}
+new EyeStage();
+</script>
+<script>(()=>{
+const speaker=document.createElement('button');
+speaker.id='sound-toggle';speaker.innerHTML='<span></span>';document.body.append(speaker);
+ let audio,sound=true;const toggle=document.querySelector('#sound-toggle');try{sound=localStorage.getItem('vrajesh-sound')!=='off'}catch{}
+ function soundUI(){toggle.setAttribute('aria-pressed',String(sound));toggle.setAttribute('aria-label',sound?'Mute click sounds':'Enable click sounds');toggle.querySelector('span').textContent=sound?'◖))':'◖×'}soundUI();
+ toggle.onclick=()=>{sound=!sound;try{localStorage.setItem('vrajesh-sound',sound?'on':'off')}catch{}soundUI()};
+ async function play(certificate){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();const now=audio.currentTime;const length=certificate?.055:.035;const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);const samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i++){const t=i/samples.length;samples[i]=(Math.random()*2-1)*Math.exp(-t*11)}const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=certificate?1350:1050;volume.gain.value=certificate?.075:.055;source.connect(filter);filter.connect(volume);volume.connect(audio.destination);source.start(now);}catch{}}
+ document.addEventListener('click',event=>{const target=event.target.closest('button,a');if(!target||target.disabled)return;play(target.hasAttribute('data-award')||target.id==='next-award'||target.id==='previous-award')});
+})();</script>
+</body>
+</html>
