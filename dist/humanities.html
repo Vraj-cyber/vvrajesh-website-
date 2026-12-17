@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Humanities — V.Vrajesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* ===== HUMANITIES TITLE PAGE (approved draft) ===== */
+html,body{margin:0;height:100%;background:#0A0203;overflow:hidden}
+.hum{position:fixed;inset:0;color:#F3E3E0}
+.hum-bg{position:absolute;inset:0;width:100%;height:100%}
+.mist{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(-40px)}}
+.hand{position:absolute;z-index:2;pointer-events:none}
+.hand img{display:block;width:100%;height:auto;transform:scaleX(-1) rotate(-30deg);filter:drop-shadow(0 0 24px rgba(255,40,30,.45))}
+.hand-l{left:-22vw;top:-18vh;width:44vw;animation:reachL 10s ease-in-out infinite alternate}
+.hand-r{right:-19vw;bottom:-17vh;width:39vw;animation:reachR 10s ease-in-out infinite alternate}
+@keyframes reachL{0%{transform:translate(0,0)}100%{transform:translate(22vw,21vh)}}
+@keyframes reachR{0%{transform:translate(0,0)}100%{transform:translate(-22vw,-21vh)}}
+.hum-back{position:absolute;right:56px;top:44px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,200,195,.3);display:flex;align-items:center;justify-content:center;color:#F3D9D6;z-index:4}
+.hum-back:hover{color:#fff;border-color:rgba(255,220,215,.6)}
+.hum-title{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:3;padding:0 20px}
+.hum-title h1{margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(54px,7.2vw,104px);line-height:1.05;color:#FBEDEA;text-shadow:0 0 28px rgba(255,150,140,.5)}
+.hum-title p{margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(28px,4.4vw,64px);line-height:1.15;color:#F6DCD8;text-shadow:0 0 24px rgba(255,150,140,.45)}
+@media (max-width:760px){
+  .hand-l{width:80vw;left:-45vw;top:-6vh}
+  .hand-r{width:72vw;right:-42vw;bottom:-6vh}
+  @keyframes reachL{0%{transform:translate(0,0)}100%{transform:translate(28vw,8vh)}}
+  @keyframes reachR{0%{transform:translate(0,0)}100%{transform:translate(-28vw,-8vh)}}
+  .hum-back{right:20px;top:20px}
+}
+</style>
+<style>#sound-toggle{position:fixed;right:14px;bottom:16px;z-index:40;border-radius:50%;width:40px;height:40px;background:#142c36;color:white;border:1px solid #93a4a5}</style></head>
+<body>
+<main class="hum">
+  <svg class="hum-bg" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <rect width="1440" height="900" fill="#0A0203"></rect>
+    <g class="mist">
+      <path d="M0 0 H1520 V560 C1380 500 1300 600 1160 540 C1020 470 960 560 820 500 C700 460 620 540 480 480 C340 430 220 520 0 460 Z" fill="#4A0B0D"></path>
+      <path d="M0 0 H1520 V400 C1400 350 1320 440 1180 380 C1060 330 980 420 840 350 C720 300 640 380 500 330 C360 280 240 360 0 310 Z" fill="#661210"></path>
+      <path d="M0 0 H1520 V240 C1420 200 1300 280 1180 230 C1040 170 960 260 820 200 C700 160 600 240 480 190 C340 150 220 220 0 170 Z" fill="#7E1A14"></path>
+      <path d="M320 0 C440 130 540 70 660 160 C780 240 900 130 1020 200 C1140 260 1240 150 1320 0 Z" fill="#9A2C1C" opacity="0.5"></path>
+    </g>
+    <rect y="600" width="1440" height="300" fill="#0A0203" opacity="0.55"></rect>
+  </svg>
+  <div class="hand hand-l"><img src="assets/hand-left.png" alt="A hand reaching down, from Michelangelo's Creation of Adam"></div>
+  <div class="hand hand-r"><img src="assets/hand-right.png" alt="A hand reaching up, from Michelangelo's Creation of Adam"></div>
+  <a class="hum-back" href="education.html" aria-label="Back to education">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 6 L9 12 L15 18"/></svg>
+  </a>
+  <div class="hum-title">
+    <h1>Humanities.</h1>
+    <p>The study of being human.</p>
+  </div>
+</main>
+<script>(()=>{
+const speaker=document.createElement('button');
+speaker.id='sound-toggle';speaker.innerHTML='<span></span>';document.body.append(speaker);
+ let audio,sound=true;const toggle=document.querySelector('#sound-toggle');try{sound=localStorage.getItem('vrajesh-sound')!=='off'}catch{}
+ function soundUI(){toggle.setAttribute('aria-pressed',String(sound));toggle.setAttribute('aria-label',sound?'Mute click sounds':'Enable click sounds');toggle.querySelector('span').textContent=sound?'◖))':'◖×'}soundUI();
+ toggle.onclick=()=>{sound=!sound;try{localStorage.setItem('vrajesh-sound',sound?'on':'off')}catch{}soundUI()};
+ async function play(certificate){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();const now=audio.currentTime;const length=certificate?.055:.035;const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);const samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i++){const t=i/samples.length;samples[i]=(Math.random()*2-1)*Math.exp(-t*11)}const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=certificate?1350:1050;volume.gain.value=certificate?.075:.055;source.connect(filter);filter.connect(volume);volume.connect(audio.destination);source.start(now);}catch{}}
+ document.addEventListener('click',event=>{const target=event.target.closest('button,a');if(!target||target.disabled)return;play(target.hasAttribute('data-award')||target.id==='next-award'||target.id==='previous-award')});
+})();</script></body>
+</html>

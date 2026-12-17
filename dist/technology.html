@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technology — V.Vrajesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== TECHNOLOGY TITLE PAGE (approved draft) ===== */
+html,body{margin:0;height:100%;background:#040605;overflow:hidden}
+a{color:#9FE0B8;text-decoration:none}a:hover{color:#D6FFE6}
+.tech{position:fixed;inset:0;color:#E4ECE6;font-family:Inter,sans-serif}
+.tech-code{position:absolute;left:0;top:0;width:40vw;height:100%;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none;opacity:.3;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 78%,transparent 100%)}
+.tech-code .flow{padding:40px 0 0 56px;font:13px/22px 'JetBrains Mono',monospace;animation:scroll 60s linear infinite}
+.tech-code .ln{display:flex;height:22px;white-space:pre}
+.tech-code .no{flex:0 0 40px;color:#3A4A42}
+@keyframes scroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.tech-flower{position:absolute;right:0;top:0;height:100%;width:auto;aspect-ratio:860/900;max-width:62vw}
+.tech-top{position:absolute;left:6.5vw;right:6.5vw;top:44px;display:flex;align-items:center;gap:24px;font:12px 'JetBrains Mono',monospace;letter-spacing:.16em;z-index:3}
+.tech-top .rule{flex:0 0 160px;height:1px;background:#24362C}
+.tech-top .tag{color:#6E8A7A}
+.tech-title{position:absolute;left:4vw;top:50%;transform:translateY(-50%);width:min(560px,44vw);padding:30px 36px;background:radial-gradient(closest-side,rgba(4,6,5,.92),rgba(4,6,5,.7) 70%,rgba(4,6,5,0));display:flex;flex-direction:column;gap:22px;z-index:2}
+.tech-title .cmd{font:13px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#7FE0A8}
+.tech-title h1{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(56px,7.2vw,104px);line-height:.95;color:#B48CFF}
+.tech-title h1 em{color:#C9A6FF}
+.tech-title p{margin:0;max-width:400px;font-size:17px;line-height:1.65;color:#A9B8AF}
+.tech-skills{position:absolute;left:6.5vw;bottom:44px;font:12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#4E6458;z-index:2}
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+.caret{animation:caret 1s steps(1) infinite}
+@media (max-width:760px){
+  .tech-code{display:none}
+  .tech-top{left:20px;right:20px;top:20px;gap:12px;font-size:11px}
+  .tech-top .rule{flex:1 1 auto}
+  .tech-title{left:0;top:70px;transform:none;width:auto;padding:20px}
+  .tech-title p{font-size:15px}
+  .tech-flower{top:auto;bottom:0;height:auto;width:100vw;max-width:none}
+  .tech-skills{display:none}
+}
+</style>
+<style>#sound-toggle{position:fixed;right:14px;bottom:16px;z-index:40;border-radius:50%;width:40px;height:40px;background:#142c36;color:white;border:1px solid #93a4a5}</style></head>
+<body>
+<main class="tech">
+  <div class="tech-code" aria-hidden="true"><div class="flow" id="codeFlow"></div></div>
+  <canvas class="tech-flower" id="flower" width="860" height="900" role="img" aria-label="A bouquet of lilies drawn by code"></canvas>
+  <nav class="tech-top"><a href="education.html">← EDUCATION</a><div class="rule"></div><span class="tag">TECHNOLOGY</span></nav>
+  <div class="tech-title">
+    <span class="cmd">&gt; ./grow --species=lily<span class="caret">▍</span></span>
+    <h1>Written,<br><em>not grown.</em></h1>
+    <p>Who needs flowers when you can code them? Every petal on the right is drawn by the code scrolling behind this text.</p>
+  </div>
+  <div class="tech-skills">PYTHON · JAVASCRIPT · GAME DEV · UI/UX</div>
+</main>
+<script>
+(function () {
+    const src = [
+      '// lily.js — a bouquet, petal by petal',
+      'const lilies = [[310, 320, 195], [585, 370, 180], [380, 620, 170]];',
+      '',
+      'function petal(cx, cy, angle, len, width) {',
+      '  ctx.save();',
+      '  ctx.translate(cx, cy);',
+      '  ctx.rotate(angle);',
+      '  for (let i = 0; i < len * width * 0.5; i++) {',
+      '    const t = Math.sqrt(Math.random());',
+      '    const half = width * Math.sin(Math.PI * t ** 0.9) ** 1.3;',
+      '    const y = (Math.random() * 2 - 1) * half;',
+      '    ctx.fillStyle = pick(t, y / half);',
+      '    ctx.fillRect(t * len, y + bend(t), 2.2, 2.2);',
+      '  }',
+      '  fuzz(len, width);  // the white hairs on the edges',
+      '  ctx.restore();',
+      '}',
+      '',
+      'function pick(t, edge) {',
+      "  if (t < 0.16) return '#C8D84A';",
+      "  if (Math.abs(edge) > 0.86) return '#FFD2E3';",
+      "  return Math.random() < 0.08 ? '#6E0A2C' : '#D81E63';",
+      '}',
+      '',
+      'function stamens(cx, cy, len) {',
+      '  for (let k = 0; k < 6; k++) {',
+      '    const a = k * 0.32 + 0.5;',
+      "    line(cx, cy, a, len * 0.6, '#A8C84A');",
+      "    anther(cx, cy, a, '#D9662A');",
+      '  }',
+      '}',
+      '',
+      'for (const [x, y, size] of lilies) {',
+      '  for (let k = 0; k < 6; k++) {',
+      '    petal(x, y, k * Math.PI / 3, size, size * 0.4);',
+      '  }',
+      '  stamens(x, y, size);',
+      '}',
+      '',
+      'requestAnimationFrame(sway);  // let it breathe'
+    ];
+    const kw = /^(const|let|function|for|if|return|of|new)$/;
+    const tokens = (s) => {
+      if (/^\s*\/\//.test(s)) return [{ t: s, style: 'color:#4F6A5B;font-style:italic' }];
+      const out = []; const re = /('[^']*'|\/\/.*$|\b\d+(\.\d+)?\b|\b[A-Za-z_]+\b|\s+|.)/g; let m;
+      while ((m = re.exec(s))) {
+        const w = m[0]; let c = '#C9D6CE';
+        if (w[0] === "'") c = '#9FE0B8'; else if (w.startsWith('//')) c = '#4F6A5B'; else if (/^\d/.test(w)) c = '#F0B67F'; else if (kw.test(w)) c = '#C792EA'; else if (/^[A-Z]/.test(w) || w === 'ctx') c = '#82AAFF';
+        out.push({ t: w, style: 'color:' + c });
+      }
+      return out;
+    };
+
+  const flow = document.getElementById('codeFlow');
+  for (let rep = 0; rep < 2; rep++) src.forEach((line, i) => {
+    const row = document.createElement('div'); row.className = 'ln';
+    const no = document.createElement('span'); no.className = 'no'; no.textContent = String(i + 1); row.appendChild(no);
+    (line ? tokens(line) : [{ t: ' ', style: '' }]).forEach((tk) => { const sp = document.createElement('span'); sp.textContent = tk.t; sp.style.cssText = tk.style; row.appendChild(sp); });
+    flow.appendChild(row);
+  });
+})();
+
+class Lily {
+  constructor(cv) {
+    this.cv = cv; this.t0 = performance.now();
+    this.off = document.createElement('canvas'); this.off.width = 860; this.off.height = 900;
+    this.ops = this.plan(); this.done = 0;
+    const loop = (now) => { this.frame(now); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  rnd() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
+  plan() {
+    this.seed = 7;
+    const ops = [];
+    ops.push(() => this.hatch());
+    ops.push(() => this.stem([[420, 900], [418, 840], [425, 780]], 11));
+    ops.push(() => this.stem([[425, 780], [300, 560], [290, 312]], 7));
+    ops.push(() => this.stem([[425, 780], [600, 560], [600, 312]], 7));
+    ops.push(() => this.stem([[425, 780], [436, 680], [438, 572]], 8));
+    ops.push(() => this.stem([[556, 553], [680, 400], [700, 160]], 4));
+    ops.push(() => { const g = this.off.getContext('2d'); g.fillStyle = '#3A9E4E'; g.beginPath(); g.arc(425, 780, 7, 0, Math.PI * 2); g.fill(); });
+    ops.push(() => this.leaf(420, 840, -2.4, 140));
+    ops.push(() => this.leaf(424, 800, -0.75, 130));
+    ops.push(() => this.leaf(328, 553, -2.3, 110));
+    ops.push(() => this.bud(700, 160, 0.05));
+    const lilies = [[290, 290, 195, 0.25, 1.0], [600, 290, 185, -0.35, 0.95], [438, 530, 180, 0.05, 1.0]];
+    for (const L of lilies) {
+      const dots = this.lily(L[0], L[1], L[2], L[3], L[4]);
+      const k = Math.ceil(dots.length / 6);
+      for (let j = 0; j < 6; j++) ops.push(() => this.paint(dots.slice(j * k, (j + 1) * k)));
+      ops.push(() => this.stamens(L[0], L[1], L[2], L[3]));
+    }
+    return ops;
+  }
+  hatch() {
+    const g = this.off.getContext('2d');
+    for (let i = 0; i < 320; i++) {
+      const y = 100 + this.rnd() * 680, x = 90 + this.rnd() * 460, w = 40 + this.rnd() * 240;
+      const blue = this.rnd() < 0.45;
+      g.strokeStyle = blue ? 'rgba(120,170,255,' + (0.06 + this.rnd() * 0.14) + ')' : 'rgba(225,228,235,' + (0.05 + this.rnd() * 0.12) + ')';
+      g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + (this.rnd() - 0.5) * 3); g.stroke();
+    }
+  }
+  stem(pts, w) {
+    const g = this.off.getContext('2d');
+    g.strokeStyle = '#2F8F42'; g.lineWidth = w; g.lineCap = 'round'; g.shadowColor = 'rgba(120,220,140,.35)'; g.shadowBlur = 8;
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); g.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); g.stroke();
+    g.shadowBlur = 0; g.strokeStyle = 'rgba(185,245,175,.7)'; g.lineWidth = Math.max(1.4, w * 0.22); g.stroke();
+  }
+  leaf(x, y, ang, len) {
+    const g = this.off.getContext('2d');
+    g.save(); g.translate(x, y); g.rotate(ang);
+    for (let i = 0; i < len * 14; i++) {
+      const t = this.rnd(), s = this.rnd() * 2 - 1, half = len * 0.12 * Math.sin(Math.PI * t);
+      g.fillStyle = Math.abs(s) > 0.85 ? '#7FD08A' : (this.rnd() < 0.5 ? '#2E8B45' : '#1F6B36');
+      g.fillRect(t * len, s * half + len * 0.1 * t * t, 1.8, 1.8);
+    }
+    g.restore();
+  }
+  bud(x, y, ang) {
+    const g = this.off.getContext('2d');
+    g.save(); g.translate(x, y); g.rotate(ang);
+    for (let i = 0; i < 1400; i++) {
+      const t = this.rnd(), s = this.rnd() * 2 - 1, half = 20 * Math.sin(Math.PI * Math.pow(t, 0.65));
+      g.fillStyle = Math.abs(s) > 0.8 ? '#E8F5B0' : (this.rnd() < 0.3 ? '#6FA040' : '#B9D86A');
+      g.fillRect(s * half, -t * 95, 1.8, 1.8);
+    }
+    g.restore();
+  }
+  lily(cx, cy, len, yaw, scale) {
+    const dots = [], tilt = 0.62, ct = Math.cos(tilt), st = Math.sin(tilt), cy2 = Math.cos(yaw), sy2 = Math.sin(yaw);
+    const proj = (x, y, z) => { const x1 = x * cy2 + z * sy2, z1 = -x * sy2 + z * cy2; return [cx + x1 * scale, cy + (y * ct - z1 * st) * scale, y * st + z1 * ct]; };
+    for (let k = 0; k < 6; k++) {
+      const a = k * Math.PI / 3 + (k % 2 ? 0.1 : 0) + 0.2, L = len * (k % 2 ? 0.9 : 1), W = L * 0.36;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const n = Math.round(L * W * 0.75);
+      for (let i = 0; i < n; i++) {
+        const t = Math.sqrt(this.rnd()), s = this.rnd() * 2 - 1;
+        const half = W * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.85)), 1.2);
+        const along = t * L, across = s * half;
+        const z = L * (0.55 * t - 0.7 * t * t) + half * 0.35 * s * s - half * 0.12 * (1 - Math.abs(s));
+        const p = proj(ca * along - sa * across, sa * along + ca * across, z);
+        const e = Math.abs(s), shade = Math.max(0, Math.min(1, 0.55 + p[2] / (L * 0.9)));
+        let c;
+        if (t < 0.13) c = [190, 215, 70];
+        else if (e < 0.14 && t < 0.55) c = this.rnd() < 0.6 ? [225, 215, 80] : [170, 200, 60];
+        else if (e > 0.82) c = this.rnd() < 0.6 ? [255, 236, 244] : [255, 170, 205];
+        else if (this.rnd() < 0.07 && t < 0.75) c = [95, 8, 40];
+        else c = this.rnd() < 0.5 ? [228, 30, 100] : [196, 18, 82];
+        const m = 0.45 + 0.55 * shade, cool = (1 - shade) * 0.35;
+        const col = [c[0] * m * (1 - cool) + 70 * cool, c[1] * m * (1 - cool) + 60 * cool, c[2] * m * (1 - cool) + 170 * cool];
+        dots.push([p[0], p[1], p[2], col, e > 0.97 && t > 0.2 ? [sa * ct, ca * ct, s] : null]);
+      }
+    }
+    dots.sort((u, v) => u[2] - v[2]);
+    return dots;
+  }
+  paint(dots) {
+    const g = this.off.getContext('2d');
+    for (const d of dots) {
+      g.fillStyle = 'rgb(' + (d[3][0] | 0) + ',' + (d[3][1] | 0) + ',' + (d[3][2] | 0) + ')';
+      g.fillRect(d[0], d[1], 2.2, 2.2);
+      if (d[4]) {
+        const l = 4 + this.rnd() * 9, sg = d[4][2] > 0 ? 1 : -1;
+        g.strokeStyle = this.rnd() < 0.35 ? 'rgba(150,195,255,.75)' : 'rgba(250,242,248,.7)'; g.lineWidth = 0.8;
+        g.beginPath(); g.moveTo(d[0], d[1]); g.lineTo(d[0] - d[4][0] * l * sg + (this.rnd() - 0.5) * 3, d[1] + d[4][1] * l * sg + (this.rnd() - 0.5) * 3); g.stroke();
+      }
+    }
+  }
+  stamens(cx, cy, len, yaw) {
+    const g = this.off.getContext('2d');
+    for (let k = 0; k < 7; k++) {
+      const pistil = k === 6, a = k * 1.05 + yaw, L = len * (pistil ? 0.62 : 0.5 + this.rnd() * 0.08);
+      const ex = cx + Math.cos(a) * L * 0.8, ey = cy - L * 0.4 + Math.sin(a) * L * 0.45;
+      g.strokeStyle = pistil ? '#D6E59A' : '#B5D35A'; g.lineWidth = pistil ? 2.6 : 1.8;
+      g.beginPath(); g.moveTo(cx, cy); g.quadraticCurveTo(cx + Math.cos(a) * L * 0.2, cy - L * 0.6, ex, ey); g.stroke();
+      if (pistil) { g.fillStyle = '#9DBF4A'; g.beginPath(); g.arc(ex, ey, 6, 0, Math.PI * 2); g.fill(); }
+      else { g.fillStyle = '#C8571F'; g.beginPath(); g.ellipse(ex, ey, 10, 3.6, a, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,170,90,.6)'; g.fillRect(ex - 3, ey - 1, 4, 1.5); }
+    }
+  }
+  frame(now) {
+    const el = this.cv; if (!el) return;
+    const t = now - this.t0;
+    const want = Math.min(this.ops.length, Math.floor(t / 110) + 1);
+    while (this.done < want) { this.ops[this.done](); this.done++; }
+    const g = el.getContext('2d');
+    g.clearRect(0, 0, 860, 900);
+    const sway = Math.sin(t / 1600) * 0.012;
+    g.save(); g.translate(420, 900); g.rotate(sway); g.translate(-420, -900);
+    g.shadowColor = 'rgba(150,170,255,.35)'; g.shadowBlur = 22;
+    g.drawImage(this.off, 0, 0);
+    g.restore();
+  }
+}
+new Lily(document.getElementById('flower'));
+</script>
+<script>(()=>{
+const speaker=document.createElement('button');
+speaker.id='sound-toggle';speaker.innerHTML='<span></span>';document.body.append(speaker);
+ let audio,sound=true;const toggle=document.querySelector('#sound-toggle');try{sound=localStorage.getItem('vrajesh-sound')!=='off'}catch{}
+ function soundUI(){toggle.setAttribute('aria-pressed',String(sound));toggle.setAttribute('aria-label',sound?'Mute click sounds':'Enable click sounds');toggle.querySelector('span').textContent=sound?'◖))':'◖×'}soundUI();
+ toggle.onclick=()=>{sound=!sound;try{localStorage.setItem('vrajesh-sound',sound?'on':'off')}catch{}soundUI()};
+ async function play(certificate){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();const now=audio.currentTime;const length=certificate?.055:.035;const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);const samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i++){const t=i/samples.length;samples[i]=(Math.random()*2-1)*Math.exp(-t*11)}const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=certificate?1350:1050;volume.gain.value=certificate?.075:.055;source.connect(filter);filter.connect(volume);volume.connect(audio.destination);source.start(now);}catch{}}
+ document.addEventListener('click',event=>{const target=event.target.closest('button,a');if(!target||target.disabled)return;play(target.hasAttribute('data-award')||target.id==='next-award'||target.id==='previous-award')});
+})();</script></body>
+</html>

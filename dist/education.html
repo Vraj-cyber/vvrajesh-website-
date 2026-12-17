@@ -25,7 +25,6 @@ a{color:inherit;text-decoration:none}
 .edu-hint{position:absolute;left:0;right:0;bottom:28px;z-index:6;text-align:center;font:12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#8C8579;padding:0 16px}
 @media (max-width:760px){.edu-top{top:20px;font-size:11px;gap:12px}.edu-hint{font-size:10px}}
 </style>
-<link rel="icon" href="favicon.svg"><style>@view-transition{navigation:auto}#sound-toggle{position:fixed;right:14px;bottom:16px;z-index:40;border-radius:50%;width:40px;height:40px;background:#142c36;color:white;border:1px solid #93a4a5}</style>
 </head>
 <body>
 <main class="edu-stage" id="eduStage">
@@ -49,9 +48,10 @@ const defs = [
       ['Physics', '#', base + "background:#071612;color:#7DF5C8;font-family:'JetBrains Mono',monospace;font-size:15px;text-shadow:0 0 8px rgba(125,245,200,.8);border:2px solid #2A3A35;border-radius:10px;box-shadow:inset 0 0 22px rgba(60,200,150,.25),0 10px 24px rgba(0,0,0,.7)"],
       ['Mathematics', '#', base + "background:#1F2A25;color:#EDEDE4;font-family:Caveat,cursive;font-size:26px;padding:10px 28px;border:6px solid #5A3E28;box-shadow:inset 0 0 26px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.7)"],
       ['Chemistry', '#', base + "background:#F4F1EA;color:#2A2522;font-family:'JetBrains Mono',monospace;font-size:15px;border-left:14px solid #D9622B;box-shadow:0 10px 24px rgba(0,0,0,.7)"],
-      ['Technology', '#', base + "background:#0E3B24;background-image:linear-gradient(90deg,rgba(212,175,55,.35) 1px,transparent 1px),linear-gradient(rgba(212,175,55,.25) 1px,transparent 1px);background-size:18px 18px;color:#E8F5EC;font-family:'JetBrains Mono',monospace;font-size:15px;border:1px solid #C9A44A;box-shadow:0 10px 24px rgba(0,0,0,.7)"],
+      ['Technology', 'technology.html', base + "background:#0E3B24;background-image:linear-gradient(90deg,rgba(212,175,55,.35) 1px,transparent 1px),linear-gradient(rgba(212,175,55,.25) 1px,transparent 1px);background-size:18px 18px;color:#E8F5EC;font-family:'JetBrains Mono',monospace;font-size:15px;border:1px solid #C9A44A;box-shadow:0 10px 24px rgba(0,0,0,.7)"],
       ['Economics', '#', base + "background:#DDE6D3;background-image:repeating-linear-gradient(45deg,rgba(60,100,70,.12) 0 2px,transparent 2px 7px);color:#23402C;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;border:2px solid #4E7259;outline:1px solid #4E7259;outline-offset:-6px;box-shadow:0 10px 24px rgba(0,0,0,.7)"],
-      ['Humanities', '#', base + "background:#4A2618;background-image:radial-gradient(circle at 30% 20%,rgba(255,200,150,.12),transparent 60%);color:#E6C77E;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;border:1px solid #B48A3C;outline:1px solid #B48A3C;outline-offset:-5px;box-shadow:inset 0 0 16px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.7)"]
+      ['Yoga', '#', base + "background:#6F8F78;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 9px);color:#F3F6EE;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;border-radius:24px;padding:13px 30px;box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.18),0 10px 24px rgba(0,0,0,.7)"],
+      ['Humanities', 'humanities.html', base + "background:#4A2618;background-image:radial-gradient(circle at 30% 20%,rgba(255,200,150,.12),transparent 60%);color:#E6C77E;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;border:1px solid #B48A3C;outline:1px solid #B48A3C;outline-offset:-5px;box-shadow:inset 0 0 16px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.7)"]
     ];
 
 class EyeStage {
@@ -198,14 +198,5 @@ class EyeStage {
   }}
 new EyeStage();
 </script>
-<script>(()=>{
-const speaker=document.createElement('button');
-speaker.id='sound-toggle';speaker.innerHTML='<span></span>';document.body.append(speaker);
- let audio,sound=true;const toggle=document.querySelector('#sound-toggle');try{sound=localStorage.getItem('vrajesh-sound')!=='off'}catch{}
- function soundUI(){toggle.setAttribute('aria-pressed',String(sound));toggle.setAttribute('aria-label',sound?'Mute click sounds':'Enable click sounds');toggle.querySelector('span').textContent=sound?'◖))':'◖×'}soundUI();
- toggle.onclick=()=>{sound=!sound;try{localStorage.setItem('vrajesh-sound',sound?'on':'off')}catch{}soundUI()};
- async function play(certificate){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();const now=audio.currentTime;const length=certificate?.055:.035;const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);const samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i++){const t=i/samples.length;samples[i]=(Math.random()*2-1)*Math.exp(-t*11)}const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=certificate?1350:1050;volume.gain.value=certificate?.075:.055;source.connect(filter);filter.connect(volume);volume.connect(audio.destination);source.start(now);}catch{}}
- document.addEventListener('click',event=>{const target=event.target.closest('button,a');if(!target||target.disabled)return;play(target.hasAttribute('data-award')||target.id==='next-award'||target.id==='previous-award')});
-})();</script>
 </body>
 </html>
