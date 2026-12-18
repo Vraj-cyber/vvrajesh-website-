@@ -1,1 +1,88 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yoga practice · V.Vrajesh</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="hub.css"><script defer src="hub.js"></script><script defer src="activities.js"></script></head><body class="chapter yoga-world"><header class="site-header"><a class="brand" href="./">V.V.</a><button class="menu-key" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./#world-directory">Worlds</a><a href="./#collection">Collection</a><a href="education.html">Education</a><a href="travel.html">Travel</a><a href="./#contact">Contact</a></nav></header><main><h1>Yoga practice</h1><p>Sindhu Ma’am has taught me since Grade 3. She encouraged me to share my practice on YouTube and Instagram.</p><div class="breath-orbit"></div><button id="guide">Start guided breathing</button><p id="phase" aria-live="polite"></p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yoga — V.Vrajesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+/* ===== YOGA TITLE PAGE (approved draft) ===== */
+html,body{margin:0;height:100%;overflow:hidden;background:#E7EDE3}
+a{color:#2F4A38;text-decoration:none}a:hover{opacity:.75}
+.stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform-origin:center center;overflow:hidden;background:#E7EDE3;color:#2F4A38;font-family:Inter, sans-serif}
+.stage canvas{position:absolute;left:0;top:0;width:1440px;height:900px;cursor:default;touch-action:none}
+</style>
+<style>#sound-toggle{position:fixed;right:14px;bottom:16px;z-index:40;border-radius:50%;width:40px;height:40px;background:#142c36;color:white;border:1px solid #93a4a5}</style></head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="cv" width="1440" height="900" role="img" aria-label="A breathing circle that grows and shrinks"></canvas>
+  <span style="position: absolute; left: 96px; top: 52px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #6C8A74; pointer-events: none">YOGA</span>
+  <a href="education.html" aria-label="Back to education" style="position: absolute; right: 56px; top: 40px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(47,74,56,.3); display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 6 L9 12 L15 18"/></svg>
+  </a>
+  <div style="position: absolute; left: 96px; bottom: 90px; pointer-events: none; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 120px; line-height: 1; color: #2F4A38">Yoga.</h1>
+    <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 40px; line-height: 1.2; color: #5E7F69">Practising since I was eight.</p>
+    <span style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #6C8A74">BREATHE WITH THE CIRCLE</span>
+  </div>
+</div>
+<script>
+/* Scales the 1440x900 stage to fill the window (desktop) or fit it (phones). */
+function fit() {
+  const w = innerWidth, h = innerHeight;
+  const s = w < 760 ? Math.min(w / 1440, h / 900) : Math.max(w / 1440, h / 900);
+  document.getElementById('stage').style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+}
+addEventListener('resize', fit); fit();
+
+class Page {
+  constructor(cv) {
+    this.cv = cv; this.px = -1; this.py = -1; this.pressed = false; this.t0 = performance.now();
+    this.init();
+    cv.addEventListener('pointermove', (e) => { const p = this.pt(e); this.px = p[0]; this.py = p[1]; if (this.onMove) this.onMove(p[0], p[1]); });
+    cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); const p = this.pt(e); this.pressed = true; this.px = p[0]; this.py = p[1]; if (this.onDown) this.onDown(p[0], p[1]); });
+    cv.addEventListener('pointerup', () => { this.pressed = false; if (this.onUp) this.onUp(); });
+    cv.addEventListener('pointerleave', () => { this.pressed = false; this.px = -1; this.py = -1; if (this.onUp) this.onUp(); });
+    const loop = (now) => { this.draw(cv.getContext('2d'), now - this.t0); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  pt(e) { const r = this.cv.getBoundingClientRect(); return [(e.clientX - r.left) * 1440 / r.width, (e.clientY - r.top) * 900 / r.height]; }
+
+  init() { this.medals = ['National Open Yogasana · 1st', 'Champion of Champion · 1st', 'State Level Yogasana · 1st', 'Largest yoga lesson · record event']; }
+  draw(g, t) {
+    g.fillStyle = '#E7EDE3'; g.fillRect(0, 0, 1440, 900);
+    const cyc = 14000, tt = t % cyc; let r, word;
+    if (tt < 4000) { r = 130 + 130 * this.ease(tt / 4000); word = 'Breathe in'; }
+    else if (tt < 6000) { r = 260; word = 'Hold'; }
+    else if (tt < 12000) { r = 260 - 130 * this.ease((tt - 6000) / 6000); word = 'Breathe out'; }
+    else { r = 130; word = 'Rest'; }
+    const cx = 900, cy = 430;
+    for (let k = 4; k >= 1; k--) { g.fillStyle = 'rgba(111,143,120,' + (0.06 * k) + ')'; g.beginPath(); g.arc(cx, cy, r + k * 26 + Math.sin(t / 800 + k) * 4, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = '#6F8F78'; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#F3F6EE'; g.font = 'italic 500 ' + (26 + r * 0.08 | 0) + 'px "Cormorant Garamond", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(word, cx, cy);
+    this.medals.forEach((m, i) => {
+      const a = t / 9000 + i * Math.PI / 2, R = 330, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R * 0.62;
+      g.font = '13px "JetBrains Mono", monospace'; const w = g.measureText(m).width + 36;
+      g.fillStyle = 'rgba(255,255,255,.75)'; g.strokeStyle = 'rgba(111,143,120,.5)';
+      g.beginPath(); g.roundRect(x - w / 2, y - 18, w, 36, 18); g.fill(); g.stroke();
+      g.fillStyle = '#C9A44A'; g.beginPath(); g.arc(x - w / 2 + 18, y, 5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#2F4A38'; g.fillText(m, x + 8, y + 1);
+    });
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  }
+  ease(x) { return 0.5 - 0.5 * Math.cos(Math.PI * x); }
+}
+new Page(document.getElementById('cv'));
+</script>
+<script>(()=>{
+const speaker=document.createElement('button');
+speaker.id='sound-toggle';speaker.innerHTML='<span></span>';document.body.append(speaker);
+ let audio,sound=true;const toggle=document.querySelector('#sound-toggle');try{sound=localStorage.getItem('vrajesh-sound')!=='off'}catch{}
+ function soundUI(){toggle.setAttribute('aria-pressed',String(sound));toggle.setAttribute('aria-label',sound?'Mute click sounds':'Enable click sounds');toggle.querySelector('span').textContent=sound?'◖))':'◖×'}soundUI();
+ toggle.onclick=()=>{sound=!sound;try{localStorage.setItem('vrajesh-sound',sound?'on':'off')}catch{}soundUI()};
+ async function play(certificate){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();const now=audio.currentTime;const length=certificate?.055:.035;const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);const samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i++){const t=i/samples.length;samples[i]=(Math.random()*2-1)*Math.exp(-t*11)}const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=certificate?1350:1050;volume.gain.value=certificate?.075:.055;source.connect(filter);filter.connect(volume);volume.connect(audio.destination);source.start(now);}catch{}}
+ document.addEventListener('click',event=>{const target=event.target.closest('button,a');if(!target||target.disabled)return;play(target.hasAttribute('data-award')||target.id==='next-award'||target.id==='previous-award')});
+})();</script></body>
+</html>

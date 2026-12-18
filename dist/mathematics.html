@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics — V.Vrajesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+/* ===== MATHEMATICS TITLE PAGE (approved draft) ===== */
+html,body{margin:0;height:100%;overflow:hidden;background:#1F2A25}
+a{color:#EDEDE4;text-decoration:none}a:hover{opacity:.75}
+.stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform-origin:center center;overflow:hidden;background:#1F2A25;color:#EDEDE4;font-family:Inter, sans-serif}
+.stage canvas{position:absolute;left:0;top:0;width:1440px;height:900px;cursor:crosshair;touch-action:none}
+</style>
+<style>#sound-toggle{position:fixed;right:14px;bottom:16px;z-index:40;border-radius:50%;width:40px;height:40px;background:#142c36;color:white;border:1px solid #93a4a5}</style></head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="cv" width="1440" height="900" role="img" aria-label="A chalkboard where any shape you draw is rebuilt by spinning circles"></canvas>
+  <span style="position: absolute; left: 96px; top: 52px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #8FA398; pointer-events: none">MATHEMATICS</span>
+  <a href="education.html" aria-label="Back to education" style="position: absolute; right: 56px; top: 40px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(237,237,228,.35); display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 6 L9 12 L15 18"/></svg>
+  </a>
+  <div style="position: absolute; left: 110px; bottom: 96px; pointer-events: none; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-family: Caveat, cursive; font-weight: 700; font-size: 120px; line-height: 1; color: #F4F2E8">Mathematics.</h1>
+    <p style="margin: 0; font-family: Caveat, cursive; font-style: italic; font-size: 40px; line-height: 1.2; color: #C9D6CE">Draw anything. I'll rebuild it with circles.</p>
+    <span style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #8FA398">DRAW A SHAPE ON THE BOARD · LET GO TO WATCH</span>
+  </div>
+</div>
+<script>
+/* Scales the 1440x900 stage to fill the window (desktop) or fit it (phones). */
+function fit() {
+  const w = innerWidth, h = innerHeight;
+  const s = w < 760 ? Math.min(w / 1440, h / 900) : Math.max(w / 1440, h / 900);
+  document.getElementById('stage').style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+}
+addEventListener('resize', fit); fit();
+
+class Page {
+  constructor(cv) {
+    this.cv = cv; this.px = -1; this.py = -1; this.pressed = false; this.t0 = performance.now();
+    this.init();
+    cv.addEventListener('pointermove', (e) => { const p = this.pt(e); this.px = p[0]; this.py = p[1]; if (this.onMove) this.onMove(p[0], p[1]); });
+    cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); const p = this.pt(e); this.pressed = true; this.px = p[0]; this.py = p[1]; if (this.onDown) this.onDown(p[0], p[1]); });
+    cv.addEventListener('pointerup', () => { this.pressed = false; if (this.onUp) this.onUp(); });
+    cv.addEventListener('pointerleave', () => { this.pressed = false; this.px = -1; this.py = -1; if (this.onUp) this.onUp(); });
+    const loop = (now) => { this.draw(cv.getContext('2d'), now - this.t0); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  pt(e) { const r = this.cv.getBoundingClientRect(); return [(e.clientX - r.left) * 1440 / r.width, (e.clientY - r.top) * 900 / r.height]; }
+
+  init() {
+    const pts = [];
+    for (let i = 0; i < 260; i++) { const a = i / 260 * Math.PI * 2; pts.push([16 * Math.pow(Math.sin(a), 3) * 14, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * 14]); }
+    this.load(pts.map((p) => [p[0] + 940, p[1] + 420]));
+    this.drawing = null;
+  }
+  load(raw) {
+    let L = 0; const seg = [0]; for (let i = 1; i < raw.length; i++) { L += Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]); seg.push(L); }
+    const N = 256, res = []; let j = 0;
+    for (let i = 0; i < N; i++) { const d = i / N * L; while (j < seg.length - 2 && seg[j + 1] < d) j++; const f = (d - seg[j]) / ((seg[j + 1] - seg[j]) || 1); res.push([raw[j][0] + (raw[j + 1][0] - raw[j][0]) * f, raw[j][1] + (raw[j + 1][1] - raw[j][1]) * f]); }
+    let cx = 0, cy = 0; res.forEach((p) => { cx += p[0]; cy += p[1]; }); cx /= N; cy /= N;
+    const X = [];
+    for (let k = 0; k < N; k++) { let re = 0, im = 0; for (let n = 0; n < N; n++) { const a = -2 * Math.PI * k * n / N, x = res[n][0] - cx, y = res[n][1] - cy; re += x * Math.cos(a) - y * Math.sin(a); im += x * Math.sin(a) + y * Math.cos(a); } re /= N; im /= N; X.push({ f: k > N / 2 ? k - N : k, amp: Math.hypot(re, im), ph: Math.atan2(im, re) }); }
+    X.sort((u, v) => v.amp - u.amp);
+    this.F = X; this.cx = cx; this.cy = cy; this.N = N; this.time = 0; this.trace = []; this.terms = 1;
+  }
+  onDown(x, y) { this.drawing = [[x, y]]; }
+  onMove(x, y) { if (this.drawing && this.pressed) { const l = this.drawing[this.drawing.length - 1]; if (Math.hypot(x - l[0], y - l[1]) > 3) this.drawing.push([x, y]); } }
+  onUp() { if (this.drawing && this.drawing.length > 25) { this.drawing.push(this.drawing[0]); this.load(this.drawing); } this.drawing = null; }
+  draw(g, t) {
+    g.fillStyle = '#5A3E28'; g.fillRect(0, 0, 1440, 900); g.fillStyle = '#1F2A25'; g.fillRect(24, 24, 1392, 852);
+    for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(255,255,255,.009)'; g.beginPath(); g.ellipse((i * 197) % 1300 + 80, (i * 131) % 780 + 60, 160, 50, (i % 5) * 0.3, 0, Math.PI * 2); g.fill(); }
+    g.font = '700 30px Caveat, cursive'; g.fillStyle = 'rgba(244,242,232,.5)';
+    g.fillText('f(t) = Σ cₙ · e^(2πi·n·t)', 120, 150); g.fillText('every shape is a sum of spinning circles', 120, 190);
+    if (this.drawing) {
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+      this.drawing.forEach((p, i) => { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke(); return;
+    }
+    this.terms = Math.min(this.F.length, this.terms + 0.6);
+    const n = Math.floor(this.terms);
+    let x = this.cx, y = this.cy;
+    for (let i = 0; i < n; i++) {
+      const c = this.F[i], a = c.f * this.time + c.ph, nx = x + c.amp * Math.cos(a), ny = y + c.amp * Math.sin(a);
+      if (c.amp > 0.6) { g.strokeStyle = 'rgba(244,242,232,' + (i < 12 ? 0.22 : 0.08) + ')'; g.lineWidth = 1; g.beginPath(); g.arc(x, y, c.amp, 0, Math.PI * 2); g.stroke(); g.strokeStyle = 'rgba(242,201,76,' + (i < 12 ? 0.8 : 0.3) + ')'; g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke(); }
+      x = nx; y = ny;
+    }
+    this.trace.push([x, y]); if (this.trace.length > this.N) this.trace.shift();
+    g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = 3.5; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+    this.trace.forEach((p, i) => { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke();
+    g.fillStyle = '#F2C94C'; g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill();
+    this.time += Math.PI * 2 / this.N;
+    g.font = '12px "JetBrains Mono", monospace'; g.fillStyle = 'rgba(244,242,232,.6)'; g.fillText('CIRCLES ' + n, 1220, 850);
+  }
+}
+new Page(document.getElementById('cv'));
+</script>
+<script>(()=>{
+const speaker=document.createElement('button');
+speaker.id='sound-toggle';speaker.innerHTML='<span></span>';document.body.append(speaker);
+ let audio,sound=true;const toggle=document.querySelector('#sound-toggle');try{sound=localStorage.getItem('vrajesh-sound')!=='off'}catch{}
+ function soundUI(){toggle.setAttribute('aria-pressed',String(sound));toggle.setAttribute('aria-label',sound?'Mute click sounds':'Enable click sounds');toggle.querySelector('span').textContent=sound?'◖))':'◖×'}soundUI();
+ toggle.onclick=()=>{sound=!sound;try{localStorage.setItem('vrajesh-sound',sound?'on':'off')}catch{}soundUI()};
+ async function play(certificate){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();const now=audio.currentTime;const length=certificate?.055:.035;const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);const samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i++){const t=i/samples.length;samples[i]=(Math.random()*2-1)*Math.exp(-t*11)}const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=certificate?1350:1050;volume.gain.value=certificate?.075:.055;source.connect(filter);filter.connect(volume);volume.connect(audio.destination);source.start(now);}catch{}}
+ document.addEventListener('click',event=>{const target=event.target.closest('button,a');if(!target||target.disabled)return;play(target.hasAttribute('data-award')||target.id==='next-award'||target.id==='previous-award')});
+})();</script></body>
+</html>

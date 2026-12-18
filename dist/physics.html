@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics — V.Vrajesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== PHYSICS TITLE PAGE (approved draft) ===== */
+html,body{margin:0;height:100%;overflow:hidden;background:#04100D}
+a{color:#CFF7E8;text-decoration:none}a:hover{opacity:.75}
+.stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform-origin:center center;overflow:hidden;background:#04100D;color:#CFF7E8;font-family:Inter, sans-serif}
+.stage canvas{position:absolute;left:0;top:0;width:1440px;height:900px;cursor:crosshair;touch-action:none}
+</style>
+<style>#sound-toggle{position:fixed;right:14px;bottom:16px;z-index:40;border-radius:50%;width:40px;height:40px;background:#142c36;color:white;border:1px solid #93a4a5}</style></head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="cv" width="1440" height="900" role="img" aria-label="Particles orbiting a star, pulled by the cursor"></canvas>
+  <span style="position: absolute; left: 96px; top: 52px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #4E8C77; pointer-events: none">PHYSICS</span>
+  <a href="education.html" aria-label="Back to education" style="position: absolute; right: 56px; top: 40px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(125,245,200,.3); display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 6 L9 12 L15 18"/></svg>
+  </a>
+  <div style="position: absolute; left: 96px; bottom: 90px; pointer-events: none; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 104px; line-height: 1; color: #7DF5C8; text-shadow: 0 0 24px rgba(125,245,200,.6)">Physics.</h1>
+    <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-style: italic; font-size: 34px; line-height: 1.2; color: #A9E9D2">Everything is pulled by something.</p>
+    <span style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #4E8C77">MOVE TO PULL · HOLD TO PULL HARDER</span>
+  </div>
+</div>
+<script>
+/* Scales the 1440x900 stage to fill the window (desktop) or fit it (phones). */
+function fit() {
+  const w = innerWidth, h = innerHeight;
+  const s = w < 760 ? Math.min(w / 1440, h / 900) : Math.max(w / 1440, h / 900);
+  document.getElementById('stage').style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+}
+addEventListener('resize', fit); fit();
+
+class Page {
+  constructor(cv) {
+    this.cv = cv; this.px = -1; this.py = -1; this.pressed = false; this.t0 = performance.now();
+    this.init();
+    cv.addEventListener('pointermove', (e) => { const p = this.pt(e); this.px = p[0]; this.py = p[1]; if (this.onMove) this.onMove(p[0], p[1]); });
+    cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); const p = this.pt(e); this.pressed = true; this.px = p[0]; this.py = p[1]; if (this.onDown) this.onDown(p[0], p[1]); });
+    cv.addEventListener('pointerup', () => { this.pressed = false; if (this.onUp) this.onUp(); });
+    cv.addEventListener('pointerleave', () => { this.pressed = false; this.px = -1; this.py = -1; if (this.onUp) this.onUp(); });
+    const loop = (now) => { this.draw(cv.getContext('2d'), now - this.t0); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  pt(e) { const r = this.cv.getBoundingClientRect(); return [(e.clientX - r.left) * 1440 / r.width, (e.clientY - r.top) * 900 / r.height]; }
+
+  init() { this.p = []; for (let i = 0; i < 260; i++) this.p.push(this.spawn()); this.first = true; }
+  spawn() { const a = Math.random() * Math.PI * 2, r = 90 + Math.random() * 330, v = Math.sqrt(2200 / r); return { x: 900 + Math.cos(a) * r, y: 450 + Math.sin(a) * r * 0.8, vx: -Math.sin(a) * v, vy: Math.cos(a) * v * 0.8, h: Math.random() }; }
+  draw(g, t) {
+    if (this.first) { g.fillStyle = '#04100D'; g.fillRect(0, 0, 1440, 900); this.first = false; }
+    g.fillStyle = 'rgba(4,16,13,0.16)'; g.fillRect(0, 0, 1440, 900);
+    g.strokeStyle = 'rgba(125,245,200,.05)'; g.lineWidth = 1;
+    for (let x = 0; x < 1440; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 900); g.stroke(); }
+    for (let y = 0; y < 900; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1440, y); g.stroke(); }
+    const sx = 900, sy = 450;
+    g.shadowColor = 'rgba(255,220,140,.9)'; g.shadowBlur = 40; g.fillStyle = '#FFE7A8'; g.beginPath(); g.arc(sx, sy, 16, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+    const on = this.px >= 0, k = this.pressed ? 9000 : 3000;
+    for (const q of this.p) {
+      for (let s = 0; s < 2; s++) {
+        let dx = sx - q.x, dy = sy - q.y, d2 = dx * dx + dy * dy + 400, d = Math.sqrt(d2);
+        q.vx += 2200 * dx / (d2 * d) * 0.5; q.vy += 2200 * dy / (d2 * d) * 0.5;
+        if (on) { dx = this.px - q.x; dy = this.py - q.y; d2 = dx * dx + dy * dy + 900; d = Math.sqrt(d2); q.vx += k * dx / (d2 * d) * 0.5; q.vy += k * dy / (d2 * d) * 0.5; }
+        q.x += q.vx * 0.5; q.y += q.vy * 0.5;
+      }
+      const sp = Math.hypot(q.vx, q.vy);
+      if (q.x < -200 || q.x > 1640 || q.y < -200 || q.y > 1100 || sp > 14 || Math.hypot(q.x - sx, q.y - sy) < 14) Object.assign(q, this.spawn());
+      g.fillStyle = q.h < 0.2 ? 'rgba(255,200,120,.9)' : 'rgba(125,245,200,' + (0.5 + Math.min(sp / 6, 0.5)) + ')';
+      g.fillRect(q.x, q.y, 2.2, 2.2);
+    }
+    if (on) { g.strokeStyle = 'rgba(125,245,200,' + (this.pressed ? 0.9 : 0.5) + ')'; g.beginPath(); g.arc(this.px, this.py, 10 + 4 * Math.sin(t / 150), 0, Math.PI * 2); g.stroke(); }
+    g.font = '12px "JetBrains Mono", monospace'; g.fillStyle = 'rgba(125,245,200,.6)';
+    g.fillText('F = G · m₁m₂ / r²', 1180, 820); g.fillText('n = ' + this.p.length + '   t = ' + (t / 1000).toFixed(1) + 's', 1180, 842);
+  }
+}
+new Page(document.getElementById('cv'));
+</script>
+<script>(()=>{
+const speaker=document.createElement('button');
+speaker.id='sound-toggle';speaker.innerHTML='<span></span>';document.body.append(speaker);
+ let audio,sound=true;const toggle=document.querySelector('#sound-toggle');try{sound=localStorage.getItem('vrajesh-sound')!=='off'}catch{}
+ function soundUI(){toggle.setAttribute('aria-pressed',String(sound));toggle.setAttribute('aria-label',sound?'Mute click sounds':'Enable click sounds');toggle.querySelector('span').textContent=sound?'◖))':'◖×'}soundUI();
+ toggle.onclick=()=>{sound=!sound;try{localStorage.setItem('vrajesh-sound',sound?'on':'off')}catch{}soundUI()};
+ async function play(certificate){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();const now=audio.currentTime;const length=certificate?.055:.035;const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);const samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i++){const t=i/samples.length;samples[i]=(Math.random()*2-1)*Math.exp(-t*11)}const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=certificate?1350:1050;volume.gain.value=certificate?.075:.055;source.connect(filter);filter.connect(volume);volume.connect(audio.destination);source.start(now);}catch{}}
+ document.addEventListener('click',event=>{const target=event.target.closest('button,a');if(!target||target.disabled)return;play(target.hasAttribute('data-award')||target.id==='next-award'||target.id==='previous-award')});
+})();</script></body>
+</html>

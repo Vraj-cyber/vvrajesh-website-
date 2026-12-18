@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Economics — V.Vrajesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== ECONOMICS TITLE PAGE (approved draft) ===== */
+html,body{margin:0;height:100%;overflow:hidden;background:#DDE6D3}
+a{color:#23402C;text-decoration:none}a:hover{opacity:.75}
+.stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform-origin:center center;overflow:hidden;background:#DDE6D3;color:#23402C;font-family:Inter, sans-serif}
+.stage canvas{position:absolute;left:0;top:0;width:1440px;height:900px;cursor:crosshair;touch-action:none}
+</style>
+<style>#sound-toggle{position:fixed;right:14px;bottom:16px;z-index:40;border-radius:50%;width:40px;height:40px;background:#142c36;color:white;border:1px solid #93a4a5}</style></head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="cv" width="1440" height="900" role="img" aria-label="A live market line that follows the cursor"></canvas>
+  <span style="position: absolute; left: 96px; top: 52px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #5E7A64; pointer-events: none">ECONOMICS</span>
+  <a href="education.html" aria-label="Back to education" style="position: absolute; right: 56px; top: 40px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(35,64,44,.3); display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 6 L9 12 L15 18"/></svg>
+  </a>
+  <div style="position: absolute; left: 96px; top: 120px; pointer-events: none; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 110px; line-height: 1; color: #23402C">Economics.</h1>
+    <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 38px; line-height: 1.2; color: #4E7259">Every choice has a price.</p>
+    <span style="margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #5E7A64">MOVE UP TO BUY · MOVE DOWN TO SELL</span>
+  </div>
+</div>
+<script>
+/* Scales the 1440x900 stage to fill the window (desktop) or fit it (phones). */
+function fit() {
+  const w = innerWidth, h = innerHeight;
+  const s = w < 760 ? Math.min(w / 1440, h / 900) : Math.max(w / 1440, h / 900);
+  document.getElementById('stage').style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+}
+addEventListener('resize', fit); fit();
+
+class Page {
+  constructor(cv) {
+    this.cv = cv; this.px = -1; this.py = -1; this.pressed = false; this.t0 = performance.now();
+    this.init();
+    cv.addEventListener('pointermove', (e) => { const p = this.pt(e); this.px = p[0]; this.py = p[1]; if (this.onMove) this.onMove(p[0], p[1]); });
+    cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); const p = this.pt(e); this.pressed = true; this.px = p[0]; this.py = p[1]; if (this.onDown) this.onDown(p[0], p[1]); });
+    cv.addEventListener('pointerup', () => { this.pressed = false; if (this.onUp) this.onUp(); });
+    cv.addEventListener('pointerleave', () => { this.pressed = false; this.px = -1; this.py = -1; if (this.onUp) this.onUp(); });
+    const loop = (now) => { this.draw(cv.getContext('2d'), now - this.t0); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  pt(e) { const r = this.cv.getBoundingClientRect(); return [(e.clientX - r.left) * 1440 / r.width, (e.clientY - r.top) * 900 / r.height]; }
+
+  init() { this.s = []; let p = 1000; for (let i = 0; i < 260; i++) { p += (Math.random() - 0.5) * 8; this.s.push(p); } this.open = this.s[0]; this.acc = 0; }
+  draw(g, t) {
+    this.acc += 1;
+    if (this.acc >= 3) {
+      this.acc = 0; const last = this.s[this.s.length - 1];
+      let drift = (1000 - last) * 0.004;
+      if (this.px >= 0) drift = (450 - this.py) / 450 * 4.5;
+      this.s.push(last + drift + (Math.random() - 0.5) * 7); if (this.s.length > 260) this.s.shift();
+    }
+    g.fillStyle = '#DDE6D3'; g.fillRect(0, 0, 1440, 900);
+    g.strokeStyle = 'rgba(60,100,70,.07)'; g.lineWidth = 1;
+    for (let k = -900; k < 1440; k += 9) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + 900, 900); g.stroke(); }
+    g.strokeStyle = '#4E7259'; g.lineWidth = 2; g.strokeRect(20, 20, 1400, 860); g.lineWidth = 1; g.strokeRect(28, 28, 1384, 844);
+    const lo = Math.min(...this.s) - 20, hi = Math.max(...this.s) + 20, X0 = 660, X1 = 1360, Y0 = 200, Y1 = 760;
+    const xy = (i, v) => [X0 + i * (X1 - X0) / 259, Y1 - (v - lo) / (hi - lo) * (Y1 - Y0)];
+    g.strokeStyle = 'rgba(35,64,44,.15)'; g.font = '11px "JetBrains Mono", monospace'; g.fillStyle = '#5E7A64';
+    for (let k = 0; k <= 4; k++) { const y = Y0 + k * (Y1 - Y0) / 4; g.beginPath(); g.moveTo(X0, y); g.lineTo(X1, y); g.stroke(); g.fillText((hi - k * (hi - lo) / 4).toFixed(0), X1 + 10, y + 4); }
+    const last = this.s[this.s.length - 1], up = last >= this.open, col = up ? '#1E7A43' : '#B23A2E';
+    g.beginPath(); this.s.forEach((v, i) => { const p = xy(i, v); if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+    g.lineTo(X1, Y1); g.lineTo(X0, Y1); g.closePath(); g.fillStyle = up ? 'rgba(30,122,67,.12)' : 'rgba(178,58,46,.12)'; g.fill();
+    g.beginPath(); this.s.forEach((v, i) => { const p = xy(i, v); if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+    g.strokeStyle = col; g.lineWidth = 2.5; g.stroke();
+    const lp = xy(259, last); g.fillStyle = col; g.beginPath(); g.arc(lp[0], lp[1], 5 + Math.sin(t / 200), 0, Math.PI * 2); g.fill();
+    const ch = (last - this.open) / this.open * 100;
+    g.font = '500 30px "JetBrains Mono", monospace'; g.fillStyle = '#23402C'; g.fillText('VVR  ' + last.toFixed(2), X0, 160);
+    g.fillStyle = col; g.fillText((up ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(2) + '%', X0 + 330, 160);
+    if (this.px >= 0) { g.strokeStyle = 'rgba(35,64,44,.35)'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(X0, this.py); g.lineTo(X1, this.py); g.stroke(); g.setLineDash([]); }
+  }
+}
+new Page(document.getElementById('cv'));
+</script>
+<script>(()=>{
+const speaker=document.createElement('button');
+speaker.id='sound-toggle';speaker.innerHTML='<span></span>';document.body.append(speaker);
+ let audio,sound=true;const toggle=document.querySelector('#sound-toggle');try{sound=localStorage.getItem('vrajesh-sound')!=='off'}catch{}
+ function soundUI(){toggle.setAttribute('aria-pressed',String(sound));toggle.setAttribute('aria-label',sound?'Mute click sounds':'Enable click sounds');toggle.querySelector('span').textContent=sound?'◖))':'◖×'}soundUI();
+ toggle.onclick=()=>{sound=!sound;try{localStorage.setItem('vrajesh-sound',sound?'on':'off')}catch{}soundUI()};
+ async function play(certificate){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();const now=audio.currentTime;const length=certificate?.055:.035;const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);const samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i++){const t=i/samples.length;samples[i]=(Math.random()*2-1)*Math.exp(-t*11)}const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),volume=audio.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=certificate?1350:1050;volume.gain.value=certificate?.075:.055;source.connect(filter);filter.connect(volume);volume.connect(audio.destination);source.start(now);}catch{}}
+ document.addEventListener('click',event=>{const target=event.target.closest('button,a');if(!target||target.disabled)return;play(target.hasAttribute('data-award')||target.id==='next-award'||target.id==='previous-award')});
+})();</script></body>
+</html>
